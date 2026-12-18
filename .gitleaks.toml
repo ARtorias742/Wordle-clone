@@ -1,0 +1,31 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow known test/placeholder secrets"
+paths = [
+  "(?i)^.*test.*\\.(ts|tsx)$",
+  "(?i)^.*fixture.*\\.(ts|tsx)$",
+  "^.github/workflows/.*\\.yml$",
+  "^README\\.md$",
+  "^CHANGELOG\\.md$",
+  "^LICENSE$",
+]
+
+regexes = [
+  '''(?i)test[_-]?(key|token|secret|password)''',
+  '''(?i)example[_-]?(key|token|secret|password)''',
+  '''(?i)fake[_-]?(key|token|secret|password)''',
+  '''(?i)dummy[_-]?(key|token|secret|password)''',
+  '''(?i)placeholder[_-]?(key|token|secret|password)''',
+]
+
+strings = [
+  "test-token",
+  "fake-secret",
+  "example-key",
+]
+
+files = [
+  ".env.example",
+]
